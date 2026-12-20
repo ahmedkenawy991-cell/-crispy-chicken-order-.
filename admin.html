@@ -157,7 +157,8 @@ const CFG={
   WA:'971501882206',                      // Restaurant WhatsApp (international format, no +)
   EMAIL:'info.uae@crispychicken.rest',
   BRAND:'Crispy Chicken',
-  APP_URL:'https://ahmedkenawy991-cell.github.io/CRISPY-CHICKEN/',   // customer website URL
+  APP_URL:'https://ahmedkenawy991-cell.github.io/CRISPY-CHICKEN_/',  // customer website URL
+  RESET_URL:'https://ahmedkenawy991-cell.github.io/CRISPY-CHICKEN_/reset-password.html',
   SB_URL:'https://fqekkciiqjjqleaymqer.supabase.co',     // Crispy Chicken Supabase project
   SB_KEY:'sb_publishable_kVvBiFo7E26PvmoxmcngYw_30APjHC0'                  // Supabase > Project Settings > API > anon / publishable key
 };
@@ -274,7 +275,22 @@ function viewLogin(msg){
   ${msg?`<p class="note" style="color:var(--red);font-weight:700">${esc(msg)}</p>`:''}
   ${fld('em',X('البريد الإلكتروني','Email'),'','type="email" autocomplete="username" dir="ltr"')}
   ${fld('pw',X('كلمة السر','Password'),'',`type="password" autocomplete="current-password" dir="ltr" onkeydown="if(event.key==='Enter')login()"`)}
-  <button class="btn" id="lgb" onclick="login()">${X('دخول','Sign in')}</button></div></main>`;
+  <button class="btn" id="lgb" onclick="login()">${X('دخول','Sign in')}</button>
+  <button type="button" class="btn secondary" id="forgotBtn" style="margin-top:10px;width:100%" onclick="forgotPassword()">${X('نسيت كلمة المرور؟','Forgot password?')}</button>
+  </div></main>`;
+}
+async function forgotPassword(){
+  if(busy||!sb){toast(X('تعذر تهيئة الاتصال بالخادم','Supabase is not ready'));return}
+  const email=$('#em')?.value.trim()||CFG.EMAIL;
+  if(!email){bad('em',X('أدخل البريد الإلكتروني أولاً','Enter your email first'));return}
+  busy=true;const b=$('#forgotBtn');if(b)b.disabled=true;
+  try{
+    const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:CFG.RESET_URL});
+    if(error)throw error;
+    viewLogin(X('إذا كان البريد مسجلاً، ستصلك رسالة لاستعادة كلمة المرور. افتح الرابط من نفس الجهاز.','If this email is registered, a password recovery email will be sent. Open its link on this device.'));
+  }catch(e){
+    viewLogin(X('تعذر إرسال رابط الاستعادة: ','Could not send recovery link: ')+(e&&e.message?e.message:X('تحقق من الاتصال وإعدادات Redirect URLs','Check connection and Supabase Redirect URLs')));
+  }finally{busy=false}
 }
 async function login(){
   if(busy||!sb)return;
