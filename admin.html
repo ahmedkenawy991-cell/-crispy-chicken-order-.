@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crispy Chicken Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+
+:root{--red:#c51f2b;--red-d:#9d1520;--yellow:#f4cf18;--ink:#171717;--ink2:#4a4a4a;--line:#e8e2d9;--bg:#f6f3ee;--card:#fff;--ok:#1f8a4c;--warn:#d98a00;--font:'Cairo',Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;padding-bottom:90px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding-inline:16px}
+header.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0003}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+header.top img{height:46px;width:46px;border-radius:50%;background:#fff;object-fit:cover}
+header.top h1{font-size:18px;margin:0;font-weight:900;flex:1;line-height:1.2}
+header.top h1 small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.hbtn{background:var(--yellow);color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .wrap{display:flex;align-items:center;gap:16px;padding-block:18px}
+.hero img{width:130px;height:130px;object-fit:cover;border-radius:18px;flex:none}
+.hero h2{font-size:26px;margin:0 0 6px;font-weight:900;line-height:1.2;text-wrap:balance}
+.hero h2 b{color:var(--yellow)}
+.hero p{margin:0 0 12px;color:#ddd}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#ffffff1c;border-radius:999px;padding:4px 12px;font-size:13px}
+.tabs{background:#fff;position:sticky;top:62px;z-index:15;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tab{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.search{padding-block:12px}
+.search input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+h3.cat{font-size:20px;font-weight:900;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h3.cat::before{content:"";width:6px;height:22px;background:var(--yellow);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);min-width:0}
+.item .nm{font-weight:900;font-size:16px;line-height:1.3;text-align:start}
+.item .na{font-size:13px;color:var(--ink2);margin-top:-4px}
+.item .ds{color:var(--ink2);font-size:13px;flex:1}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font-weight:900;font-size:18px;color:var(--red)}
+.price small{font-size:12px;font-weight:700;margin-inline-start:3px}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;background:#eee}
+.badge.spicy{background:#ffe1d6;color:#b3280a}
+.badge.original{background:#fff2b8;color:#6b5600}
+.add{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.add:active{background:var(--red-d)}
+.qty{display:flex;align-items:center;gap:2px;background:var(--bg);border-radius:10px}
+.qty button{width:34px;height:34px;border:0;background:var(--red);color:#fff;border-radius:10px;font-size:18px;font-weight:700}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,#0000001f)}
+.cartbar button{width:100%;max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:900;font-size:16px;box-shadow:0 6px 18px #0004}
+.cartbar .cnt{background:var(--yellow);color:var(--ink);border-radius:999px;padding:0 10px;margin-inline-end:8px}
+.sheetbg{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet h2{margin:0 0 12px;font-size:21px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:18px}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1;min-width:0}
+.line .t b{display:block}
+.line .t small{color:var(--ink2)}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:14px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:16px;text-align:center;background:var(--red);color:#fff;text-decoration:none}
+.btn.wa{background:#1fa855}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.5}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.f label{font-weight:700;font-size:13px}
+.f input,.f select,.f textarea{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus,.search input:focus{outline:3px solid #f4cf1899;border-color:var(--red)}
+.f .err{color:var(--red);font-size:12px;display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad select{border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700}
+.seg button.on{border-color:var(--red);background:#fdeceb;color:var(--red)}
+.loc{background:#fff8d6;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px}
+.loc .ok{color:var(--ok);font-weight:700}
+.note{font-size:12px;color:var(--ink2)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;color:#fff;background:var(--ink2)}
+.s-new{background:#d98a00}.s-received{background:#1c6fb8}.s-confirmed{background:#1c6fb8}.s-preparing{background:#b5560f}.s-ready{background:#7b3fb0}.s-out{background:#7b3fb0}.s-delivered{background:var(--ok)}.s-cancelled{background:#777}
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 22px 0;padding-inline-start:38px;color:#999}
+.tl li::before{content:"";position:absolute;inset-inline-start:11px;top:22px;bottom:-2px;width:3px;background:#ddd}
+.tl li:last-child::before{display:none}
+.tl li i{position:absolute;inset-inline-start:0;top:0;width:25px;height:25px;border-radius:50%;background:#ddd;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
+.tl li.done{color:var(--ink)}.tl li.done i{background:var(--ok)}.tl li.done::before{background:var(--ok)}
+.tl li.cur i{background:var(--red);box-shadow:0 0 0 6px #c51f2b2b}.tl li.cur{color:var(--ink);font-weight:900}
+.tl li b{display:block}.tl li small{font-weight:400;color:var(--ink2)}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th,.tb td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;border-inline-start:6px solid var(--warn)}
+.ocard.st-delivered{border-inline-start-color:var(--ok)}.ocard.st-cancelled{border-inline-start-color:#999;opacity:.8}
+.ocard .hd{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ocard .hd b{font-size:17px}
+.ocard ul{margin:8px 0;padding-inline-start:20px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:24px}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.toast{position:fixed;bottom:92px;inset-inline-start:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-size:14px}
+footer{text-align:center;color:var(--ink2);font-size:12px;padding:24px 16px}
+footer a{color:var(--red)}
+@media(max-width:560px){.hero img{width:90px;height:90px}.hero h2{font-size:21px}.two{grid-template-columns:1fr}header.top h1{font-size:16px}}
+.lang{background:#ffffff26;color:#fff;border:1px solid #fff6;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.addons{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.ao{flex:none;width:132px;background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.ao b{font-size:13px;line-height:1.25}.ao small{color:var(--ink2);font-size:12px}
+.ao button{margin-top:auto;border:0;background:var(--red);color:#fff;border-radius:8px;padding:6px;font-weight:700}
+.sub{font-size:14px;color:var(--ink2);margin:4px 0 6px;font-weight:700}
+
+.old{text-decoration:line-through;color:#888;font-size:13px;font-weight:700;margin-inline-end:6px}
+.badge.off{background:var(--red);color:#fff}
+.pc,.badge.off{direction:ltr;unicode-bidi:isolate}
+.offers{background:var(--bg)}
+.ofrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:14px 2px;scrollbar-width:none}
+.of{flex:0 0 min(92%,460px);min-width:0;scroll-snap-align:start;border-radius:18px;padding:16px 18px;color:#fff;position:relative;overflow:hidden}
+.of::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff1f}
+.c-red{background:linear-gradient(135deg,#c51f2b,#8f1019)}.c-yellow{background:linear-gradient(135deg,#f4cf18,#e5a900);color:#171717}.c-dark{background:linear-gradient(135deg,#2a2a2a,#0f0f0f)}.c-green{background:linear-gradient(135deg,#1f8a4c,#136033)}
+.oft{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.25;font-weight:900}
+.pc{background:#fff;color:var(--red);border-radius:10px;padding:2px 10px;font-size:22px;font-weight:900;flex:none}
+.c-yellow .pc{background:var(--ink);color:var(--yellow)}
+.of p{margin:6px 0 10px;font-size:14px;opacity:.95}
+.ofb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cd{background:#0000002e;border-radius:999px;padding:4px 12px;font-size:13px}.cdv{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.ofbtn{border:0;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:900;position:relative;z-index:1}
+.c-yellow .ofbtn{background:var(--ink);color:#fff}
+
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#fff3c4,#ffd9d2);display:grid;place-items:center;overflow:hidden}
+.ph span{font-size:44px;opacity:.55}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;top:8px;inset-inline-start:8px;z-index:1;font-size:13px;opacity:1}
+.adl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.adl input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.adl span{flex:1}
+.pth{flex:none;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);overflow:hidden;padding:0;font-size:20px;display:grid;place-items:center}
+.pth img{width:100%;height:100%;object-fit:cover}
+.phv{margin:0 0 10px;border-radius:12px;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== EDIT HERE: public settings (safe to publish) =====
+   Never put a service_role / secret key here. Only the anon (publishable) key. */
+const CFG={
+  WA:'971501882206',                      // Restaurant WhatsApp (international format, no +)
+  EMAIL:'info.uae@crispychicken.rest',
+  BRAND:'Crispy Chicken',
+  APP_URL:'https://ahmedkenawy991-cell.github.io/CRISPY-CHICKEN/',   // customer website URL
+  SB_URL:'https://fqekkciiqjjqleaymqer.supabase.co',     // Crispy Chicken Supabase project
+  SB_KEY:'sb_publishable_kVvBiFo7E26PvmoxmcngYw_30APjHC0'                  // Supabase > Project Settings > API > anon / publishable key
+};
+</script>
+<script>
+/* Shared menu data and helpers. Nothing in this file can read or change orders. */
+const keyRole=(()=>{try{return JSON.parse(atob(CFG.SB_KEY.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){return ''}})();
+const SB_READY=!!(CFG.SB_URL&&CFG.SB_KEY)&&!/YOUR-/i.test(CFG.SB_URL+CFG.SB_KEY)&&keyRole!=='service_role'&&!/^sb_secret_/.test(CFG.SB_KEY);
+if(keyRole==='service_role'||/^sb_secret_/.test(CFG.SB_KEY||''))console.error('CFG holds a SECRET Supabase key. Remove it and use the anon/publishable key only.');
+function sbRest(path,opt){opt=opt||{};const h={apikey:CFG.SB_KEY,'Content-Type':'application/json',...(opt.headers||{})};if(/^eyJ/.test(CFG.SB_KEY))h.Authorization='Bearer '+CFG.SB_KEY;return fetch(CFG.SB_URL.replace(/\/+$/,'')+'/rest/v1/'+path,{...opt,headers:h})}
+const LOGO="data:image/webp;base64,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";
+const BASE=[{"category": "Combo Meals", "name": "Saving Meal Original", "price": 30, "description": "4 قطع دجاج، بطاطس، صوص ثوم، كولسلو، خبز ومشروب", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Super Meal Original", "price": 59, "description": "8 قطع دجاج، 2 بطاطس، 2 كولسلو، 2 خبز، بيبسي 1 لتر، 2 صوص ثوم", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Ideal Meal Original", "price": 86, "description": "12 قطعة دجاج، بطاطس عائلية، 3 كولسلو، بيبسي 1 لتر، 3 صوص ثوم، 3 خبز", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Special Family Original", "price": 111, "description": "16 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، بيبسي 2 لتر، 4 صوص ثوم، 4 خبز", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Mega Meal Original", "price": 131, "description": "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Half Chicken Original Meal", "price": 24, "description": "4 قطع دجاج، صوص ثوم وخبز", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Crispy Strips Original Meal", "price": 28, "description": "5 قطع ستربس، بطاطس، صوص ثوم، خبز ومشروب", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Strips Family Original", "price": 99, "description": "20 قطعة ستربس، بطاطس عائلية، كولسلو عائلي، بيبسي 1 لتر، 4 صوص ثوم، 4 خبز", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "DAILY OFFER Original Meal", "price": 40, "description": "8 قطع دجاج، 2 صوص ثوم و2 بطاطس", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Daily Original Meal", "price": 20, "description": "4 قطع دجاج، بطاطس، صوص ثوم وخبز", "variant": "Original", "calories": null}, {"category": "Combo Meals", "name": "Saving Meal Spicy", "price": 30, "description": "4 قطع دجاج، بطاطس، صوص ثوم، كولسلو، خبز ومشروب", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Super Meal Spicy", "price": 59, "description": "8 قطع دجاج، 2 بطاطس، 2 كولسلو، 2 خبز، بيبسي 1 لتر، 2 صوص ثوم", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Ideal Meal Spicy", "price": 86, "description": "12 قطعة دجاج، بطاطس عائلية، 3 كولسلو، بيبسي 1 لتر، 3 صوص ثوم، 3 خبز", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Special Family Spicy", "price": 111, "description": "16 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، بيبسي 2 لتر، 4 صوص ثوم، 4 خبز", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Mega Meal Spicy", "price": 131, "description": "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Half Chicken Spicy Meal", "price": 24, "description": "4 قطع دجاج، صوص ثوم وخبز", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Crispy Strips Spicy Meal", "price": 28, "description": "5 قطع ستربس، بطاطس، صوص ثوم، خبز ومشروب", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Strips Family Spicy", "price": 99, "description": "20 قطعة ستربس، بطاطس عائلية، كولسلو عائلي، بيبسي 1 لتر، 4 صوص ثوم، 4 خبز", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "DAILY OFFER Spicy Meal", "price": 40, "description": "8 قطع دجاج، 2 صوص ثوم و2 بطاطس", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Daily Spicy Meal", "price": 20, "description": "4 قطع دجاج، بطاطس، صوص ثوم وخبز", "variant": "Spicy", "calories": null}, {"category": "Combo Meals", "name": "Super Meal - Mix", "price": 59, "description": "8 قطع دجاج، 2 بطاطس، 2 كولسلو، 2 خبز، بيبسي 1 لتر، 2 صوص ثوم", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Ideal Meal Mix", "price": 86, "description": "12 قطعة دجاج، بطاطس عائلية، 3 كولسلو، بيبسي 1 لتر، 3 صوص ثوم، 3 خبز", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Special Family Mix", "price": 111, "description": "16 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، بيبسي 2 لتر، 4 صوص ثوم، 4 خبز", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Mega Meal Mix", "price": 131, "description": "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Strips Family - Mix", "price": 99, "description": "20 قطعة ستربس، بطاطس عائلية، كولسلو عائلي، بيبسي 1 لتر، 4 صوص ثوم، 4 خبز", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Economy Meal-Mix", "price": 160, "description": "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 2 برجر لحم، 2 برجر دجاج، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر وعصير 1 لتر", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "DAILY OFFER MIX Meal", "price": 40, "description": "8 قطع دجاج، 2 صوص ثوم و2 بطاطس", "variant": "Mix", "calories": null}, {"category": "Combo Meals", "name": "Daily MIX Meal", "price": 20, "description": "4 قطع دجاج، بطاطس، صوص ثوم وخبز", "variant": "Mix", "calories": null}, {"category": "Sandwiches", "name": "Volcano Sandwich Single", "price": 17, "description": "لحم 125 جم، صوص فولاكانو، خس، طماطم، بصل، مخلل، جبن وخبز بطاطس", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Volcano Sandwich Double", "price": 22, "description": "لحم 250 جم، صوص فولاكانو، خس، طماطم، بصل، مخلل، جبن وخبز بطاطس", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Twist Original Sandwiches", "price": 11, "description": "2 ستربس دجاج، مايونيز، خس، طماطم وخبز تورتيلا 10 بوصات", "variant": "Original", "calories": null}, {"category": "Sandwiches", "name": "Tornado Original Sandwich", "price": 12, "description": "2 ستربس دجاج، مايونيز، خس، جبن، شريحة تركي وخبز 8 بوصات", "variant": "Original", "calories": null}, {"category": "Sandwiches", "name": "Supreme Original Sandwich", "price": 11, "description": "2 كريسبي ستربس، مايونيز، خس، جبن وخبز 6 بوصات", "variant": "Original", "calories": null}, {"category": "Sandwiches", "name": "Super Crunchy Or Sandwich", "price": 11, "description": "2 ستربس دجاج، مايونيز، خس، جبن وخبز دائري 4.5 بوصة", "variant": "Original", "calories": null}, {"category": "Sandwiches", "name": "Dynamite Spicy Sandwich", "price": 12, "description": "2 ستربس دجاج، صوص داينامايت، خس، جبن وخبز طويل 8 بوصات", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Shawarma Original Sandwich", "price": 8, "description": "مايونيز بالثوم، شاورما دجاج مشوية، مخلل وخبز تورتيلا", "variant": "Original", "calories": null}, {"category": "Sandwiches", "name": "Max Double Sandwich", "price": 18, "description": "2 قطعة صدر دجاج حار، صوص داينامايت، خبز بطاطس، جبن وخس", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Chicken Burger Sandwich", "price": 11, "description": "قطعة برجر دجاج، مايونيز، خس، جبن وخبز دائري", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Beef Burger Sandwich", "price": 11, "description": "لحم بقري، مايونيز، خس، جبن، كاتشب، بصل وخبز دائري", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Fajita Sandwiches", "price": 12, "description": "مايونيز، جبن، بصل، فلفل أخضر، صدر دجاج مشوي وصوص فاهيتا", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Buffalo Sandwich", "price": 12, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "", "calories": null}, {"category": "Sandwiches", "name": "Twist Spicy Sandwiches", "price": 11, "description": "2 ستربس دجاج، مايونيز، خس، طماطم وخبز تورتيلا", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Tornado Spicy Sandwiche", "price": 12, "description": "2 ستربس دجاج، مايونيز، خس، جبن، شريحة تركي وخبز", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Supreme Spicy Sandwich", "price": 11, "description": "2 كريسبي ستربس، مايونيز، خس، جبن وخبز", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Super Crunchy Spicy Sandwich", "price": 11, "description": "2 ستربس دجاج، مايونيز، خس، جبن وخبز دائري", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Shawarma Spicy Sandwich", "price": 8, "description": "مايونيز بالثوم، شاورما دجاج مشوية، مخلل وخبز تورتيلا", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Fajita Spicy Sandwiches", "price": 12, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwiches", "name": "Steak Sandwich", "price": 20, "description": "ستيك مشوي، بصل أبيض، فلفل أخضر، جبن ومايونيز", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Volcano Combo Single", "price": 24, "description": "برجر فولاكانو لحم 125 جم مع بطاطس وبيبسي", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Volcano Combo Double", "price": 28, "description": "برجر فولاكانو لحم 250 جم مع بطاطس وبيبسي", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Twin Twist Original", "price": 25, "description": "2 ساندويتش تويست، بطاطس عادية ومشروب", "variant": "Original", "calories": null}, {"category": "Sandwich Combos", "name": "TWIN BEEF BURGER", "price": 25, "description": "2 برجر لحم، بطاطس عادية ومشروب", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Beef Burger Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "TWIN Chicken Burger", "price": 25, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Chicken Bueger Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Max Double Combo", "price": 26, "description": "2 قطعة صدر دجاج حار، صوص داينامايت، خبز بطاطس، جبن وخس", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Twin SUPREM MIX", "price": 25, "description": "2 ساندويتش سوبريم، بطاطس عادية ومشروب", "variant": "Mix", "calories": null}, {"category": "Sandwich Combos", "name": "Twin Twist Mix", "price": 25, "description": "2 ساندويتش تويست، بطاطس عادية ومشروب", "variant": "Mix", "calories": null}, {"category": "Sandwich Combos", "name": "Fajita Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "", "calories": null}, {"category": "Sandwich Combos", "name": "Suprem Or Combo", "price": 17, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Original", "calories": null}, {"category": "Sandwich Combos", "name": "Twist Or Combo", "price": 17, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Original", "calories": null}, {"category": "Sandwich Combos", "name": "Super Crunchy Or Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Original", "calories": null}, {"category": "Sandwich Combos", "name": "Tornado Or Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Original", "calories": null}, {"category": "Sandwich Combos", "name": "Twin Suprem Spicy", "price": 25, "description": "2 ساندويتش سوبريم، بطاطس عادية ومشروب", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Twin Twist Spicy", "price": 25, "description": "2 ساندويتش تويست، بطاطس عادية ومشروب", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Supreme Spicy Combo", "price": 17, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Twist Spicy Combo", "price": 17, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Super Crunchy Spicy Combo", "price": 17, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Tornado Spicy Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Fajita Spicy Combo", "price": 19, "description": "الوصف غير متوفر في البيانات المستلمة", "variant": "Spicy", "calories": null}, {"category": "Sandwich Combos", "name": "Steak Combo", "price": 26, "description": "ستيك مشوي، بصل أبيض، فلفل أخضر، جبن ومايونيز مع مشروب وبطاطس", "variant": "", "calories": null}, {"category": "Side Orders", "name": "White Rice", "price": 6, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Spiced Rice", "price": 7, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Crispy Rice", "price": 11, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Gravey Sauce", "price": 3, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Dynamite Sauce", "price": 2, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Garlic - Small", "price": 2, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Coleslaw Small", "price": 5, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Coleslaw Large", "price": 9, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "French Fries Small", "price": 6, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "French Fries-Box", "price": 15, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Hot Cheddar Cheese", "price": 2, "description": "", "variant": "", "calories": null}, {"category": "Side Orders", "name": "Spicy Mayo", "price": 2, "description": "", "variant": "", "calories": null}, {"category": "Snack Meals", "name": "Snack Box Original Meal", "price": 19, "description": "2 قطع دجاج، بطاطس صغيرة، خبز وبيبسي 12 أونصة", "variant": "Original", "calories": null}, {"category": "Snack Meals", "name": "Snack Box Spicy Meal", "price": 19, "description": "2 قطع دجاج، بطاطس صغيرة، خبز وبيبسي 12 أونصة", "variant": "Spicy", "calories": null}, {"category": "Snack Meals", "name": "Crispy Snack Original Meal", "price": 19, "description": "قطعة دجاج، 3 قطع ستربس، بطاطس صغيرة، خبز وبيبسي 12 أونصة", "variant": "Original", "calories": null}, {"category": "Snack Meals", "name": "Crispy Snack Spicy Meal", "price": 19, "description": "قطعة دجاج، 3 قطع ستربس، بطاطس صغيرة، خبز وبيبسي 12 أونصة", "variant": "Spicy", "calories": null}, {"category": "Drinks", "name": "Pepsi", "price": 5, "description": "", "variant": "", "calories": null}, {"category": "Drinks", "name": "7 Up", "price": 5, "description": "", "variant": "", "calories": null}, {"category": "Drinks", "name": "Mirinda", "price": 5, "description": "", "variant": "", "calories": null}, {"category": "Drinks", "name": "Mountain Dew", "price": 5, "description": "", "variant": "", "calories": null}, {"category": "Drinks", "name": "M.Water 500Ml", "price": 3, "description": "", "variant": "", "calories": null}, {"category": "Drinks", "name": "Small Juice", "price": 3, "description": "", "variant": "", "calories": null}];
+const NEW_ITEMS=[{"category": "Combo Meals", "name": "Duo Box Original", "price": 39, "description": "6 قطع دجاج، 2 بطاطس، 2 بيبسي، 2 صوص ثوم", "en": "6 pcs chicken, 2 fries, 2 Pepsi, 2 garlic sauce", "variant": "Original", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Duo Box Spicy", "price": 39, "description": "6 قطع دجاج، 2 بطاطس، 2 بيبسي، 2 صوص ثوم", "en": "6 pcs chicken, 2 fries, 2 Pepsi, 2 garlic sauce", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Duo Box Mix", "price": 39, "description": "6 قطع دجاج، 2 بطاطس، 2 بيبسي، 2 صوص ثوم", "en": "6 pcs chicken, 2 fries, 2 Pepsi, 2 garlic sauce", "variant": "Mix", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Twist Box Original", "price": 30, "description": "ساندويتش تويست، 2 قطعة دجاج، بطاطس وبيبسي", "en": "Twist sandwich, 2 pcs chicken, fries and Pepsi", "variant": "Original", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Twist Box Spicy", "price": 30, "description": "ساندويتش تويست، 2 قطعة دجاج، بطاطس وبيبسي", "en": "Twist sandwich, 2 pcs chicken, fries and Pepsi", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Economy Meal Original", "price": 128, "description": "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 2 برجر لحم، 2 برجر دجاج، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر وعصير 1 لتر", "en": "20 pcs chicken, family fries, family coleslaw, 2 beef burger, 2 chicken burger, 5 garlic sauce, 5 bread, Pepsi 2L and juice 1L", "variant": "Original", "calories": null, "draft": true}, {"category": "Combo Meals", "name": "Bucket Meal Original", "price": 55, "description": "8 قطع دجاج، 8 قطع ستربس، بطاطس عائلية، بيبسي 1 لتر و2 صوص ثوم", "en": "8 pcs chicken, 8 pcs strips, family fries, Pepsi 1L and 2 garlic sauce", "variant": "Original", "calories": null, "draft": true}, {"category": "Sandwiches", "name": "Dynamite Original Sandwich", "price": 16, "description": "2 قطعة ستربس دجاج، صوص داينامايت، خس، جبنة وخبز طويل 8 بوصة", "en": "2 chicken strips, dynamite sauce, lettuce, cheese and long bun 8 inches", "variant": "Original", "calories": null, "draft": true}, {"category": "Sandwiches", "name": "Max Single Sandwich", "price": 10, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Kids Meals", "name": "Kids Meal Crispy", "price": 15, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Kids Meals", "name": "Kids Meal Pop Corn", "price": 15, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Kids Meals", "name": "Kids Meal Nuggets", "price": 15, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Small Pop Corn", "price": 8, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Large Pop Corn", "price": 10, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "6 Pcs Nuggets", "price": 8, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Chili Cheese Nuggets", "price": 10, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Crispy Large Original", "price": 12, "description": "", "en": "", "variant": "Original", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Crispy Large Spicy", "price": 12, "description": "", "en": "", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Crispy Small Original", "price": 8, "description": "", "en": "", "variant": "Original", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Crispy Small Spicy", "price": 8, "description": "", "en": "", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Spicy - Fries", "price": 1, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Bun", "price": 1, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Side Orders", "name": "Cheese", "price": 1, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Snack Meals", "name": "Rice Meal Original", "price": 17, "description": "", "en": "", "variant": "Original", "calories": null, "draft": true}, {"category": "Snack Meals", "name": "Rice Meal Spicy", "price": 17, "description": "", "en": "", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Snack Meals", "name": "Snack Sandwich Original", "price": 19, "description": "", "en": "", "variant": "Original", "calories": null, "draft": true}, {"category": "Snack Meals", "name": "Snack Sandwich Spicy", "price": 19, "description": "", "en": "", "variant": "Spicy", "calories": null, "draft": true}, {"category": "Drinks", "name": "Kanza", "price": 5, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Drinks", "name": "Large Pepsi", "price": 7, "description": "", "en": "", "variant": "", "calories": null, "draft": true}, {"category": "Drinks", "name": "Large 7 Up", "price": 7, "description": "", "en": "", "variant": "", "calories": null, "draft": true}];
+BASE.push(...NEW_ITEMS);
+let ITEMS=BASE.slice();
+const EN={"12 قطعة دجاج، بطاطس عائلية، 3 كولسلو، بيبسي 1 لتر، 3 صوص ثوم، 3 خبز": "12 pcs chicken, family fries, 3 coleslaw, Pepsi 1L, 3 garlic sauce, 3 bread", "16 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، بيبسي 2 لتر، 4 صوص ثوم، 4 خبز": "16 pcs chicken, family fries, family coleslaw, Pepsi 2L, 4 garlic sauce, 4 bread", "2 برجر لحم، بطاطس عادية ومشروب": "2 beef burgers, regular fries and a drink", "2 ساندويتش تويست، بطاطس عادية ومشروب": "2 twister sandwiches, regular fries and a drink", "2 ساندويتش سوبريم، بطاطس عادية ومشروب": "2 supreme sandwiches, regular fries and a drink", "2 ستربس دجاج، صوص داينامايت، خس، جبن وخبز طويل 8 بوصات": "2 chicken strips, dynamite sauce, lettuce, cheese, 8-inch long bun", "2 ستربس دجاج، مايونيز، خس، جبن وخبز دائري": "2 chicken strips, mayo, lettuce, cheese, round bun", "2 ستربس دجاج، مايونيز، خس، جبن وخبز دائري 4.5 بوصة": "2 chicken strips, mayo, lettuce, cheese, 4.5-inch round bun", "2 ستربس دجاج، مايونيز، خس، جبن، شريحة تركي وخبز": "2 chicken strips, mayo, lettuce, cheese, turkey slice, bun", "2 ستربس دجاج، مايونيز، خس، جبن، شريحة تركي وخبز 8 بوصات": "2 chicken strips, mayo, lettuce, cheese, turkey slice, 8-inch bun", "2 ستربس دجاج، مايونيز، خس، طماطم وخبز تورتيلا": "2 chicken strips, mayo, lettuce, tomato, tortilla wrap", "2 ستربس دجاج، مايونيز، خس، طماطم وخبز تورتيلا 10 بوصات": "2 chicken strips, mayo, lettuce, tomato, 10-inch tortilla wrap", "2 قطع دجاج، بطاطس صغيرة، خبز وبيبسي 12 أونصة": "2 pcs chicken, small fries, bread and Pepsi 12oz", "2 قطعة صدر دجاج حار، صوص داينامايت، خبز بطاطس، جبن وخس": "2 spicy chicken breast pieces, dynamite sauce, potato bun, cheese, lettuce", "2 كريسبي ستربس، مايونيز، خس، جبن وخبز": "2 crispy strips, mayo, lettuce, cheese, bun", "2 كريسبي ستربس، مايونيز، خس، جبن وخبز 6 بوصات": "2 crispy strips, mayo, lettuce, cheese, 6-inch bun", "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 2 برجر لحم، 2 برجر دجاج، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر وعصير 1 لتر": "20 pcs chicken, family fries, family coleslaw, 2 beef burgers, 2 chicken burgers, 5 garlic sauce, 5 bread, Pepsi 2L and juice 1L", "20 قطعة دجاج، بطاطس عائلية، كولسلو عائلي، 5 صوص ثوم، 5 خبز، بيبسي 2 لتر": "20 pcs chicken, family fries, family coleslaw, 5 garlic sauce, 5 bread, Pepsi 2L", "20 قطعة ستربس، بطاطس عائلية، كولسلو عائلي، بيبسي 1 لتر، 4 صوص ثوم، 4 خبز": "20 pcs strips, family fries, family coleslaw, Pepsi 1L, 4 garlic sauce, 4 bread", "4 قطع دجاج، بطاطس، صوص ثوم وخبز": "4 pcs chicken, fries, garlic sauce and bread", "4 قطع دجاج، بطاطس، صوص ثوم، كولسلو، خبز ومشروب": "4 pcs chicken, fries, garlic sauce, coleslaw, bread and a drink", "4 قطع دجاج، صوص ثوم وخبز": "4 pcs chicken, garlic sauce and bread", "5 قطع ستربس، بطاطس، صوص ثوم، خبز ومشروب": "5 pcs strips, fries, garlic sauce, bread and a drink", "8 قطع دجاج، 2 بطاطس، 2 كولسلو، 2 خبز، بيبسي 1 لتر، 2 صوص ثوم": "8 pcs chicken, 2 fries, 2 coleslaw, 2 bread, Pepsi 1L, 2 garlic sauce", "8 قطع دجاج، 2 صوص ثوم و2 بطاطس": "8 pcs chicken, 2 garlic sauce and 2 fries", "برجر فولاكانو لحم 125 جم مع بطاطس وبيبسي": "Volcano beef burger 125g with fries and Pepsi", "برجر فولاكانو لحم 250 جم مع بطاطس وبيبسي": "Volcano beef burger 250g with fries and Pepsi", "ستيك مشوي، بصل أبيض، فلفل أخضر، جبن ومايونيز": "Grilled steak, white onion, green pepper, cheese and mayo", "ستيك مشوي، بصل أبيض، فلفل أخضر، جبن ومايونيز مع مشروب وبطاطس": "Grilled steak, white onion, green pepper, cheese and mayo, with a drink and fries", "قطعة برجر دجاج، مايونيز، خس، جبن وخبز دائري": "Chicken burger patty, mayo, lettuce, cheese, round bun", "قطعة دجاج، 3 قطع ستربس، بطاطس صغيرة، خبز وبيبسي 12 أونصة": "1 pc chicken, 3 pcs strips, small fries, bread and Pepsi 12oz", "لحم 125 جم، صوص فولاكانو، خس، طماطم، بصل، مخلل، جبن وخبز بطاطس": "125g beef, volcano sauce, lettuce, tomato, onion, pickles, cheese, potato bun", "لحم 250 جم، صوص فولاكانو، خس، طماطم، بصل، مخلل، جبن وخبز بطاطس": "250g beef, volcano sauce, lettuce, tomato, onion, pickles, cheese, potato bun", "لحم بقري، مايونيز، خس، جبن، كاتشب، بصل وخبز دائري": "Beef, mayo, lettuce, cheese, ketchup, onion, round bun", "مايونيز بالثوم، شاورما دجاج مشوية، مخلل وخبز تورتيلا": "Garlic mayo, grilled chicken shawarma, pickles, tortilla wrap", "مايونيز، جبن، بصل، فلفل أخضر، صدر دجاج مشوي وصوص فاهيتا": "Mayo, cheese, onion, green pepper, grilled chicken breast and fajita sauce"};      // English descriptions
+const NA={"White Rice": "أرز أبيض", "Spiced Rice": "أرز بالتوابل", "Crispy Rice": "أرز مقرمش", "Gravey Sauce": "صوص جريفي", "Dynamite Sauce": "صوص داينامايت", "Garlic - Small": "ثوم صغير", "Coleslaw Small": "كولسلو صغير", "Coleslaw Large": "كولسلو كبير", "French Fries Small": "بطاطس صغيرة", "French Fries-Box": "بطاطس بوكس", "Hot Cheddar Cheese": "جبنة شيدر ساخنة", "Spicy Mayo": "مايونيز حار", "Pepsi": "بيبسي", "7 Up": "سفن أب", "Mirinda": "ميرندا", "Mountain Dew": "ماونتن ديو", "M.Water 500Ml": "مياه 500 مل", "Small Juice": "عصير صغير"};      // Arabic names for add-ons and drinks
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=LS.get('cc_lang','ar');
+const X=(ar,en)=>lang==='en'?en:ar;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl'}
+function setLang(l){lang=l;LS.set('cc_lang',l);applyLang();const open=$('.sheetbg');if(open){open.remove();sheet=null;document.body.style.overflow=''}route()}
+const langBtn=()=>`<button class="lang" onclick="setLang('${lang==='ar'?'en':'ar'}')">${lang==='ar'?'English':'عربي'}</button>`;
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);const b=Uint8Array.from(s,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
+function fmtPhone(raw){let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('971'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return /^5\d{8}$/.test(d)?'971'+d:null}
+const money=n=>(Math.round(n*100)/100).toString();
+const AED=()=>X('د.إ','AED');
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+function openWA(phone,text){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank')}
+const appUrl=()=>{const u=(LS.get('cc_appurl','')||CFG.APP_URL).trim();return u.endsWith('/')?u:u+'/'};
+const fdate=ts=>new Date(ts).toLocaleString(lang==='en'?'en-GB':'ar-AE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+/* ===== statuses ===== */
+const ST={
+ new:{ar:'طلب جديد',en:'New order',ma:'',me:''},
+ received:{ar:'تم الاستلام',en:'Received',ma:'تم استلام طلبك وجاري مراجعته.',me:'We have received your order and are reviewing it.'},
+ confirmed:{ar:'تم التأكيد',en:'Confirmed',ma:'تم تأكيد طلبك.',me:'Your order has been confirmed.'},
+ preparing:{ar:'قيد التحضير',en:'Preparing',ma:'طلبك الآن قيد التحضير.',me:'Your order is now being prepared.'},
+ ready:{ar:'جاهز',en:'Ready',ma:'طلبك جاهز.',me:'Your order is ready.'},
+ out:{ar:'في الطريق إليك',en:'Out for delivery',ma:'طلبك خرج للتوصيل وهو في الطريق إليك.',me:'Your order is on its way!'},
+ delivered:{ar:'تم التسليم',en:'Delivered',ma:'تم تسليم طلبك. بالهناء والعافية!',me:'Your order has been delivered. Enjoy your meal!'},
+ cancelled:{ar:'ملغي',en:'Cancelled',ma:'نأسف، تم إلغاء طلبك.',me:'Sorry, your order has been cancelled.'}
+};
+const sn=(s,ty)=>ty==='pickup'&&s==='ready'?X('جاهز للاستلام','Ready for pickup'):ST[s][lang];
+const FLOW_D=['received','confirmed','preparing','out','delivered'];
+const FLOW_P=['received','confirmed','preparing','ready','delivered'];
+const flowOf=ty=>ty==='pickup'?FLOW_P:FLOW_D;
+const hasST=k=>Object.prototype.hasOwnProperty.call(ST,k);
+/* ===== menu ===== */
+const CATS=[['Combo Meals','وجبات','Meals'],['Sandwich Combos','وجبات ساندويتش','Sandwich combos'],['Sandwiches','ساندويتشات','Sandwiches'],['Snack Meals','وجبات سناك','Snack meals'],['Kids Meals','وجبات الأطفال','Kids meals'],['Side Orders','إضافات','Add-ons'],['Drinks','مشروبات','Drinks']];
+const catName=c=>{const x=CATS.find(y=>y[0]===c);return lang==='en'?x[2]:x[1]};
+/* ---- meal cards: one card per meal; Original / Spicy / Mix become flavor chips ---- */
+const FLAV=['Original','Spicy','Mix'];
+const FIXW={suprem:'Supreme',sandwiche:'Sandwich',sandwiches:'Sandwich',bueger:'Burger'};
+const stem=n=>String(n).replace(/[-\u2013]/g,' ').split(/\s+/).filter(w=>w&&!/^(original|spicy|mix|or)$/i.test(w)).map(w=>FIXW[w.toLowerCase()]||w).join(' ');
+const gkey=x=>x.category+'|'+stem(x.name).toLowerCase();
+const groupTitle=x=>ITEMS.filter(y=>gkey(y)===gkey(x)).length>1?stem(x.name):x.name;
+const imgOf=x=>{const u=String((CONF.images||{})[gkey(x)]||'');return /^https:\/\/\S+$/i.test(u)&&u.length<600?u:''};
+const EMO={'Kids Meals':'🧒','Combo Meals':'🍗','Snack Meals':'🍗','Sandwiches':'🥪','Sandwich Combos':'🍔','Side Orders':'🍟','Drinks':'🥤'};
+/* ---- customize window (flavor + approved extras). Pilot meals only; the owner controls both lists. ---- */
+const DEFAULT_CUSTOM=['Combo Meals|saving meal','Combo Meals|super meal','Combo Meals|ideal meal'];
+const DEFAULT_ADDONS=['Garlic - Small','Dynamite Sauce','Hot Cheddar Cheese','Spicy Mayo','French Fries Small','Coleslaw Small'];
+const customOn=k=>(CONF.custom||DEFAULT_CUSTOM).includes(k);
+const addonList=()=>(CONF.addons||DEFAULT_ADDONS).map(n=>ITEMS.find(x=>x.name===n)).filter(x=>x&&shown(x));
+/* ===== editable menu config (prices, hidden items, new items, timed offers) ===== */
+const EMPTY={prices:{},hidden:[],items:[],offers:[],images:{},show:[]};
+let CONF=JSON.parse(JSON.stringify(EMPTY)),PUBLISHED=null,ADDONS=[];
+const now=()=>Date.now();
+const offerState=o=>now()<o.from?'soon':now()>=o.to?'ended':'live';
+const liveOffers=()=>(CONF.offers||[]).filter(o=>offerState(o)==='live');
+function rebuild(){
+  ITEMS=BASE.concat((CONF.items||[]).map(x=>({calories:null,variant:'',...x,custom:true})));
+  ITEMS.forEach((x,i)=>{x.id=i;x.base=(CONF.prices&&CONF.prices[x.name]!=null)?+CONF.prices[x.name]:(x.custom?x.price:BASE[i]?BASE[i].price:x.price)});
+  ADDONS=ITEMS.filter(x=>(x.category==='Side Orders'||x.category==='Drinks')&&shown(x));
+}
+function offerFor(x){return liveOffers().find(o=>o.pct>0&&(o.names||[]).includes(x.name))}
+function pr(x){const o=offerFor(x);return o?Math.round(x.base*(100-o.pct))/100:x.base}
+const isHidden=x=>(CONF.hidden||[]).includes(x.name)||(!!x.draft&&!(CONF.show||[]).includes(x.name));
+function shown(x){if(isHidden(x))return false;if(x.offer){const o=(CONF.offers||[]).find(z=>z.id===x.offer);return !!o&&offerState(o)==='live'}return true}
+const pricehtml=x=>{const p=pr(x);return p<x.base?`<span class="old">${money(x.base)}</span>${money(p)}`:money(p)}
+async function fetchPublished(){
+  try{if(SB_READY){const r=await sbRest('menu_config?id=eq.1&select=data',{cache:'no-store'});if(r.ok){const j=await r.json();if(j[0]&&j[0].data&&Object.keys(j[0].data).length)return j[0].data}}}catch(e){}
+  try{const r=await fetch('menu-config.json?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+  return null;
+}
+async function loadConf(useDraft){
+  PUBLISHED=await fetchPublished();
+  const draft=useDraft?LS.get('cc_cfg_draft',null):null;
+  CONF=JSON.parse(JSON.stringify({...EMPTY,...(draft||PUBLISHED||{})}));rebuild();
+}
+function saveConf(){LS.set('cc_cfg_draft',CONF);rebuild()}
+const desc=x=>lang==='en'?(x.en||EN[x.description]||''):(x.description.startsWith('الوصف غير')?'':x.description);
+const nameAr=x=>NA[x.name]||'';
+let sheet=null;
+function shell(inner){let bg=$('.sheetbg');if(!bg){bg=document.createElement('div');bg.className='sheetbg';bg.onclick=e=>{if(e.target===bg)closeSheet()};document.body.appendChild(bg)}bg.innerHTML=`<div class="sheet">${inner}</div>`;sheet=true;document.body.style.overflow='hidden'}
+function closeSheet(){const bg=$('.sheetbg');if(bg)bg.remove();sheet=null;document.body.style.overflow='';route()}
+const xb=f=>`<button class="x" onclick="${f}">✕</button>`;
+function fld(id,label,val,extra=''){return `<div class="f" id="f-${id}"><label for="${id}">${label}</label><input id="${id}" value="${esc(val||'')}" ${extra}><span class="err"></span></div>`}
+function bad(id,m){const f=$('#f-'+id);if(f){f.classList.add('bad');f.querySelector('.err').textContent=m}}
+
+/* ===== admin: sign-in + data (Supabase Auth, protected by RLS on the server) ===== */
+let sb=null,IS_ADMIN=false,SESSION=false,ORD=[],ORDLOADED=false,pollT=null,busy=false;
+function route(){IS_ADMIN?viewAdmin():viewLogin()}
+function setupMsg(t){
+  $('#app').innerHTML=`<header class="top"><div class="wrap"><img src="${LOGO}" alt=""><h1>${CFG.BRAND}<small>${X('لوحة الإدارة','Admin')}</small></h1>${langBtn()}</div></header><main class="wrap"><div class="panel">${t}</div></main>`;
+}
+function viewLogin(msg){
+  stopPoll();
+  $('#app').innerHTML=`<header class="top"><div class="wrap"><img src="${LOGO}" alt=""><h1>${CFG.BRAND}<small>${X('لوحة الإدارة','Admin')}</small></h1>${langBtn()}</div></header>
+  <main class="wrap"><div class="panel" style="max-width:380px;margin-inline:auto">
+  ${msg?`<p class="note" style="color:var(--red);font-weight:700">${esc(msg)}</p>`:''}
+  ${fld('em',X('البريد الإلكتروني','Email'),'','type="email" autocomplete="username" dir="ltr"')}
+  ${fld('pw',X('كلمة السر','Password'),'',`type="password" autocomplete="current-password" dir="ltr" onkeydown="if(event.key==='Enter')login()"`)}
+  <button class="btn" id="lgb" onclick="login()">${X('دخول','Sign in')}</button></div></main>`;
+}
+async function login(){
+  if(busy||!sb)return;
+  document.querySelectorAll('.f.bad').forEach(f=>f.classList.remove('bad'));
+  const email=$('#em').value.trim(),password=$('#pw').value;
+  if(!email){bad('em',X('أدخل البريد الإلكتروني','Enter your email'));return}
+  if(!password){bad('pw',X('أدخل كلمة السر','Enter your password'));return}
+  busy=true;const b=$('#lgb');if(b)b.disabled=true;
+  try{
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){bad('pw',X('البريد أو كلمة السر غير صحيحة','Wrong email or password'));return}
+    await afterAuth();
+  }catch(e){toast(X('تعذر الاتصال بالخادم','Could not reach the server'))}
+  finally{busy=false;const b2=$('#lgb');if(b2)b2.disabled=false}
+}
+async function afterAuth(){
+  SESSION=true;
+  const {data,error}=await sb.auth.getUser();
+  const role=data&&data.user&&data.user.app_metadata&&data.user.app_metadata.role;
+  if(error||role!=='admin'){
+    SESSION=false;IS_ADMIN=false;await sb.auth.signOut();
+    viewLogin(error?X('تعذر التحقق من الحساب. تحقق من الاتصال.','Could not verify the account. Check your connection.'):X('هذا الحساب ليس لديه صلاحية الأدمن','This account does not have admin access'));
+    return false;
+  }
+  IS_ADMIN=true;ORDLOADED=false;
+  await loadOrders();startPoll();viewAdmin();return true;
+}
+async function logout(){
+  stopPoll();SESSION=false;IS_ADMIN=false;ORD=[];ORDLOADED=false;
+  try{await sb.auth.signOut()}catch(e){}
+  viewLogin();
+}
+/* Order rows come from the public (anyone can insert), so every field is validated
+   and typed here before it ever reaches the page. Never render raw row data. */
+function normOrder(r){
+  const S=(v,n)=>String(v==null?'':v).slice(0,n),N=v=>Number.isFinite(+v)?+v:0;
+  const t=Date.parse(r.created_at)||Date.now(),mp=S(r.map_link,500);
+  const h=(Array.isArray(r.status_history)?r.status_history:[]).filter(x=>Array.isArray(x)&&hasST(x[0])).map(x=>[x[0],N(x[1])]);
+  return {dbid:r.id,i:S(r.order_number,40),t,ty:r.order_type==='pickup'?'pickup':'delivery',
+    nm:S(r.customer_name,80),ph:S(r.customer_phone,20).replace(/\D/g,''),em:S(r.emirate,40),ar:S(r.area,120),
+    ad:S(r.address,250),mp:/^https?:\/\//i.test(mp)?mp:'',nt:S(r.notes,500),py:r.payment_method==='card'?'card':'cash',
+    it:(Array.isArray(r.items)?r.items:[]).slice(0,60).map(x=>Array.isArray(x)?[S(x[0],120),Math.max(0,Math.min(99,parseInt(x[1])||0)),N(x[2])]:['',0,0]),
+    tot:N(r.total),lg:r.language==='en'?'en':'ar',s:hasST(r.status)?r.status:'new',h:h.length?h:[['new',t]],e:S(r.eta,60),r:S(r.reason,300)};
+}
+async function loadOrders(){
+  const {data,error}=await sb.from('orders').select('id,order_number,created_at,status,order_type,customer_name,customer_phone,emirate,area,address,map_link,notes,payment_method,items,total,language,status_history,eta,reason').order('created_at',{ascending:false}).limit(500);
+  if(error){toast(X('تعذر تحميل الطلبات: ','Could not load orders: ')+error.message);return false}
+  const fresh=(data||[]).map(normOrder).filter(o=>o.i);
+  if(ORDLOADED){const known=new Set(ORD.map(o=>o.i)),added=fresh.filter(o=>!known.has(o.i));if(added.length){toast(X('طلب جديد ','New order ')+added[0].i);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}
+  ORD=fresh;ORDLOADED=true;return true;
+}
+const sig=()=>ORD.map(o=>o.i+o.s+(o.h||[]).length).join('|');
+function startPoll(){stopPoll();pollT=setInterval(poll,15000)}
+function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
+async function poll(){
+  if(!IS_ADMIN||document.hidden||sheet||atab!=='orders')return;
+  const a=document.activeElement,tag=a&&a.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+  const before=sig();if(await loadOrders()&&sig()!==before&&IS_ADMIN&&!sheet)viewAdmin();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+async function boot(){
+  if(!SB_READY)return setupMsg(`<b>${X('لم يتم ضبط Supabase بعد','Supabase is not configured yet')}</b><p class="note">${X('افتح ملف admin.html وعدّل قسم CFG في أعلاه: ضع Project URL ومفتاح anon/publishable (وليس service_role) ثم أعد تحميل الصفحة.','Open admin.html and edit the CFG block at the top: set the Project URL and the anon/publishable key (never service_role), then reload.')}</p>`);
+  if(typeof supabase==='undefined'||!supabase.createClient)return setupMsg(`<b>${X('تعذر تحميل مكتبة Supabase','Could not load the Supabase library')}</b><p class="note">${X('تحقق من الاتصال بالإنترنت وأعد المحاولة.','Check your internet connection and try again.')}</p>`);
+  sb=supabase.createClient(CFG.SB_URL,CFG.SB_KEY);
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&SESSION){SESSION=false;IS_ADMIN=false;ORD=[];stopPoll();viewLogin()}});
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session)await afterAuth();else viewLogin();
+}
+
+const orders=()=>ORD;
+let filter='active',atab='orders',itemQ='';
+const admHead=()=>`<header class="top"><div class="wrap"><img src="${LOGO}" alt=""><h1>${CFG.BRAND}<small>${X('لوحة الإدارة','Admin')}</small></h1>${langBtn()}<button class="hbtn" onclick="logout()">${X('خروج','Sign out')}</button></div></header>`;
+const admTabs=()=>`<div style="display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px">${[['orders',X('الطلبات','Orders')],['menu',X('الأسعار والأصناف','Prices & items')],['offers',X('العروض','Offers')]].map(([k,a])=>`<button class="tab ${atab===k?'on':''}" onclick="atab='${k}';viewAdmin()">${a}</button>`).join('')}</div>`;
+function viewAdmin(){
+  if(!IS_ADMIN)return viewLogin();
+  if(atab==='menu')return adminMenu();
+  if(atab==='offers')return adminOffers();
+  const l=orders();
+  const isOpen=o=>!['delivered','cancelled'].includes(o.s);
+  const shown=l.filter(o=>filter==='all'||(filter==='active'?isOpen(o):o.s===filter));
+  const today=l.filter(o=>new Date(o.t).toDateString()===new Date().toDateString());
+  $('#app').innerHTML=admHead()+`<main class="wrap">${admTabs()}<div class="stats"><div class="stat"><b>${l.filter(o=>o.s==='new').length}</b>${X('جديد','New')}</div><div class="stat"><b>${l.filter(isOpen).length}</b>${X('قيد المتابعة','In progress')}</div><div class="stat"><b>${today.length}</b>${X('طلبات اليوم','Today')}</div><div class="stat"><b>${money(today.filter(o=>o.s!=='cancelled').reduce((a,o)=>a+o.tot,0))}</b>${X('مبيعات اليوم','Sales today')} ${AED()}</div></div>
+  <div style="display:flex;gap:6px;overflow-x:auto;padding:0 0 10px">${[['active',X('المفتوحة','Open')],['new',X('جديد','New')],['preparing',X('قيد التحضير','Preparing')],['delivered',X('المسلمة','Delivered')],['cancelled',X('الملغية','Cancelled')],['all',X('الكل','All')]].map(([k,a])=>`<button class="tab ${filter===k?'on':''}" onclick="filter='${k}';viewAdmin()">${a}</button>`).join('')}</div>
+  ${shown.length?shown.map(oc).join(''):`<div class="panel">${X('لا توجد طلبات هنا. الطلبات الجديدة تظهر تلقائيا خلال ثوان.','No orders here. New orders appear automatically within seconds.')}</div>`}
+  <details class="panel"><summary>${X('إعدادات','Settings')}</summary><div class="f" style="margin-top:10px"><label for="au">${X('رابط التطبيق (يُستخدم في روابط المتابعة المرسلة للعملاء)','App URL (used in tracking links sent to customers)')}</label><input id="au" dir="ltr" value="${esc(appUrl())}"></div><div class="acts"><button class="btn sm" onclick="saveUrl()">${X('حفظ','Save')}</button><button class="btn sm alt" onclick="exportCSV()">${X('تصدير الطلبات CSV','Export orders CSV')}</button><button class="btn sm alt" onclick="logout()">${X('خروج','Sign out')}</button></div><p class="note">${X('ضع رابط صفحة العميل (index.html) حتى تعمل روابط المتابعة المرسلة للعملاء. رقم الواتساب وإعدادات Supabase في أعلى الملف (قسم CFG).','Set the customer page URL so tracking links sent to customers work. The WhatsApp number and Supabase settings are in the CFG block at the top of the file.')}</p></details></main>`;
+}
+function saveUrl(){LS.set('cc_appurl',$('#au').value.trim());toast(X('تم الحفظ','Saved'))}
+function oc(o){
+  const nx=nextStatus(o),open=!['delivered','cancelled'].includes(o.s);
+  const opts=Object.keys(ST).filter(k=>k!=='new'&&!(k==='out'&&o.ty==='pickup')&&!(k==='ready'&&o.ty==='delivery')).map(k=>`<option value="${k}" ${o.s===k?'selected':''}>${sn(k,o.ty)}</option>`).join('');
+  return `<div class="ocard st-${o.s}"><div class="hd"><b dir="ltr">${esc(o.i)}</b><span class="pill s-${o.s}">${sn(o.s,o.ty)}</span></div>
+  <div class="note">${fdate(o.t)} · ${o.ty==='pickup'?X('استلام من الفرع','Pickup'):X('توصيل','Delivery')} · ${o.py==='cash'?X('نقدا','Cash'):X('بطاقة','Card')} · ${o.lg==='en'?'EN':'AR'}</div>
+  <p style="margin:6px 0"><b>${esc(o.nm)}</b> · <a href="https://wa.me/${o.ph}" target="_blank" rel="noopener" dir="ltr">+${o.ph}</a></p>
+  <ul>${o.it.map(([n,q])=>`<li>${q} × <span dir="auto">${esc(n)}</span></li>`).join('')}</ul>
+  <b>${money(o.tot)} ${AED()}</b>
+  ${o.ty==='delivery'?`<p style="margin:6px 0">${esc(o.em)} - ${esc(o.ar)} - ${esc(o.ad)} ${o.mp?`<br><a href="${esc(o.mp)}" target="_blank" rel="noopener">📍 ${X('فتح الموقع على الخريطة','Open location on map')}</a>`:''}</p>`:''}
+  ${o.nt?`<p style="margin:6px 0">📝 ${esc(o.nt)}</p>`:''}
+  <div class="acts">
+   ${o.s==='new'?`<button class="btn sm" style="background:#1fa855" onclick="setStatus('${o.i}','received')">✓ ${X('تأكيد استلام الطلب للعميل','Confirm receipt to customer')}</button>`:''}
+   ${open&&nx&&o.s!=='new'?`<button class="btn sm" onclick="setStatus('${o.i}','${nx}')">${X('التالي','Next')}: ${sn(nx,o.ty)}</button>`:''}
+   ${open?`<select id="sel-${o.i}" style="border:2px solid var(--line);border-radius:10px;padding:6px">${opts}</select><button class="btn sm alt" onclick="setStatus('${o.i}',document.getElementById('sel-${o.i}').value)">${X('تحديث الحالة','Update status')}</button>`:''}
+   ${open?`<button class="btn sm alt" onclick="cancelOrder('${o.i}')">${X('إلغاء','Cancel')}</button>`:''}
+   ${o.s!=='new'?`<button class="btn sm alt" onclick="notify('${o.i}')">${X('إعادة إرسال رسالة المتابعة','Resend update')}</button>`:''}
+  </div>
+  <details><summary>${X('سجل الحالات','Status history')}</summary><table class="tb"><tr><th>${X('الحالة','Status')}</th><th>${X('الوقت','Time')}</th></tr>${(o.h||[]).map(([s,t])=>`<tr><td>${ST[s][lang]}</td><td>${fdate(t)}</td></tr>`).join('')}</table></details></div>`}
+function nextStatus(o){const f=flowOf(o.ty);if(o.s==='new')return 'received';const i=f.indexOf(o.s);return i>=0&&i<f.length-1?f[i+1]:null}
+async function setStatus(id,s,reason){
+  const o=ORD.find(x=>x.i===id);if(!o||!hasST(s)||o.s===s&&!reason)return;
+  if(['delivered','cancelled'].includes(o.s)){toast(X('الطلب مغلق ولا يمكن تعديله','Order is closed'));return}
+  const waTab=window.open('about:blank','_blank');
+  const nextHistory=[...(o.h||[]),[s,Date.now()]];
+  const {error}=await sb.from('orders').update({status:s,status_history:nextHistory,reason:reason||o.r||'',updated_at:new Date().toISOString()}).eq('order_number',id);
+  if(error){if(waTab)waTab.close();toast(X('لم يتم حفظ تغيير الحالة: ','Status was not saved: ')+error.message);return}
+  o.s=s;o.h=nextHistory;if(reason)o.r=reason;
+  viewAdmin();notify(id,waTab);
+}
+function trackPayload(o){return {i:o.i,n:o.nm,y:o.ty,m:o.tot,s:o.s,h:(o.h||[]).filter(x=>x[0]!=='new'),e:o.e||'',r:o.r||'',lg:o.lg||'ar'}}
+function notify(id,waTab){
+  const o=ORD.find(x=>x.i===id);if(!o)return;
+  const en=o.lg==='en',link=appUrl()+'#t='+enc(trackPayload(o));
+  const statusText=(o.ty==='pickup'&&o.s==='ready')?(en?'Your order is ready for pickup.':'طلبك جاهز للاستلام من الفرع.'):(en?ST[o.s].me:ST[o.s].ma);
+  const txt=en?`Hello ${o.nm},\n${statusText}\nOrder: ${o.i}\n\nTo track your order, tap here 👇\n${link}\n\n${CFG.BRAND}`
+    :`مرحبا ${o.nm}،\n${statusText}\nرقم الطلب: ${o.i}\n\nلمتابعة طلبك، اضغط هنا 👇\n${link}\n\n${CFG.BRAND}`;
+  const url='https://wa.me/'+o.ph+'?text='+encodeURIComponent(txt);
+  if(waTab)waTab.location.href=url;else openWA(o.ph,txt);
+}
+function cancelOrder(id){shell(`<h2>${X('إلغاء الطلب','Cancel order')} ${esc(id)}${xb('closeAdminSheet()')}</h2>${fld('rs',X('سبب الإلغاء (يُرسل للعميل)','Reason (sent to customer)'),'')}<button class="btn" onclick="doCancel('${id}')">${X('تأكيد الإلغاء وإرسال رسالة للعميل','Confirm cancellation and message customer')}</button>`)}
+function closeAdminSheet(){const bg=$('.sheetbg');if(bg)bg.remove();sheet=null;document.body.style.overflow=''}
+function doCancel(id){const r=$('#rs').value.trim();closeAdminSheet();setStatus(id,'cancelled',r)}
+function exportCSV(){
+  const rows=[['Order','Date','Status','Type','Name','Phone','Area','Items','Total AED']].concat(orders().map(o=>[o.i,new Date(o.t).toISOString(),ST[o.s].en,o.ty,o.nm,o.ph,o.ar,o.it.map(x=>x[1]+'x'+x[0]).join(' | '),o.tot]));
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/^([=+\-@\t\r])/,"'$1").replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='orders.csv';a.click();
+}
+/* ===== admin: prices, items, offers ===== */
+function publishBar(){const dirty=JSON.stringify(CONF)!==JSON.stringify({...EMPTY,...(PUBLISHED||{})});
+  return `<div class="panel" style="margin:12px 0"><b>${dirty?X('تغييرات غير منشورة','Unpublished changes'):X('كل التغييرات منشورة','All changes are published')}</b>
+  <p class="note">${X('التعديلات تُحفظ كمسودة على هذا الجهاز. اضغط "نشر للعملاء" لتظهر فورا لكل العملاء.','Edits are kept as a draft on this device. Press "Publish to customers" to show them to everyone right away.')}</p>
+  <div class="acts"><button class="btn sm" onclick="publishConf()" ${dirty?'':'disabled style="opacity:.5"'}>🚀 ${X('نشر للعملاء','Publish to customers')}</button><button class="btn sm alt" onclick="resetConf()">${X('تجاهل تعديلاتي','Discard my edits')}</button></div></div>`}
+async function publishConf(){
+  const {error}=await sb.from('menu_config').upsert({id:1,data:CONF,updated_at:new Date().toISOString()});
+  if(error){toast(X('تعذر النشر: ','Publish failed: ')+error.message);return}
+  PUBLISHED=JSON.parse(JSON.stringify(CONF));try{localStorage.removeItem('cc_cfg_draft')}catch(e){}
+  toast(X('تم النشر. العملاء يرون التعديلات الآن.','Published. Customers see the changes now.'));viewAdmin();
+}
+function resetConf(){try{localStorage.removeItem('cc_cfg_draft')}catch(e){}CONF=JSON.parse(JSON.stringify({...EMPTY,...(PUBLISHED||{})}));rebuild();viewAdmin()}
+function adminMenu(){
+  const qq=itemQ.toLowerCase();
+  const list=ITEMS.filter(x=>!qq||(x.name+(nameAr(x))+x.description).toLowerCase().includes(qq));
+  $('#app').innerHTML=admHead()+`<main class="wrap">${admTabs()}${publishBar()}
+  <div class="panel"><b>${X('إضافة صنف جديد','Add a new item')}</b><div class="two" style="margin-top:10px">
+   <div class="f"><label for="ni-c">${X('القسم','Category')}</label><select id="ni-c">${CATS.map(c=>`<option value="${c[0]}">${lang==='en'?c[2]:c[1]}</option>`).join('')}</select></div>
+   ${fld('ni-p',X('السعر (د.إ)','Price (AED)'),'','type="number" step="0.5" min="0" inputmode="decimal"')}</div>
+   ${fld('ni-n',X('اسم الصنف','Item name'),'')}${fld('ni-da',X('الوصف بالعربي','Description (Arabic)'),'')}${fld('ni-de',X('الوصف بالإنجليزي','Description (English)'),'')}
+   <button class="btn sm" onclick="addItem()">${X('إضافة','Add')}</button></div>
+  ${ITEMS.some(x=>x.draft&&isHidden(x))?`<div class="panel" style="margin:12px 0"><b>🆕 ${X('أصناف جديدة مخفية','New hidden items')}</b><p class="note">${X('أضيفت من ملف القائمة وهي مخفية عن العملاء لأن أسعارها تحتاج مراجعة. صحّح السعر ثم ألغِ علامة "إخفاء" واضغط "نشر للعملاء".','Added from the menu file and hidden from customers because their prices need checking. Fix the price, untick Hide, then press Publish to customers.')}</p></div>`:''}${addonsPanel()}<div class="f"><label for="iq">${X('بحث في الأصناف','Search items')}</label><input id="iq" value="${esc(itemQ)}" oninput="itemQ=this.value;const p=this.selectionStart;adminMenu();const e=$('#iq');e.focus();e.setSelectionRange(p,p)"></div>
+  <div class="panel" style="padding:4px 14px">${list.map(x=>`<div class="line">${photoBtn(x)}<div class="t"><b dir="auto">${esc(x.name)}${x.custom?' ★':''}${x.draft?' 🆕':''}</b><small>${catName(x.category)}${CONF.prices[x.name]!=null?' · '+X('السعر الأصلي','original')+' '+money(x.custom?x.price:BASE[x.id].price):''}</small></div>
+    <input type="number" step="0.5" min="0" inputmode="decimal" value="${x.base}" style="width:78px;border:2px solid var(--line);border-radius:8px;padding:6px" onchange="setPrice(${x.id},this.value)">
+    <label class="note" style="display:flex;gap:4px;align-items:center"><input type="checkbox" ${isHidden(x)?'checked':''} onchange="setHidden(${x.id},this.checked)">${X('إخفاء','Hide')}</label>
+    ${x.custom?`<button class="x" onclick="delItem(${x.id})" title="${X('حذف','Delete')}">🗑</button>`:''}</div>`).join('')}</div></main>`}
+function setPrice(id,v){const x=ITEMS[id],n=parseFloat(v);if(isNaN(n)||n<0){toast(X('سعر غير صحيح','Invalid price'));adminMenu();return}
+  const orig=x.custom?x.price:BASE[id].price;if(n===orig)delete CONF.prices[x.name];else CONF.prices[x.name]=n;saveConf();adminMenu()}
+function setHidden(id,on){const x=ITEMS[id],n=x.name;CONF.hidden=(CONF.hidden||[]).filter(h=>h!==n);CONF.show=(CONF.show||[]).filter(h=>h!==n);if(on)CONF.hidden.push(n);else if(x.draft)CONF.show.push(n);saveConf();adminMenu()}
+function addItem(){const n=$('#ni-n').value.trim(),p=parseFloat($('#ni-p').value);
+  if(!n||isNaN(p)||p<0){toast(X('أدخل الاسم والسعر','Enter name and price'));return}
+  if(ITEMS.some(x=>x.name.toLowerCase()===n.toLowerCase())){toast(X('الاسم موجود مسبقا','Name already exists'));return}
+  CONF.items.push({category:$('#ni-c').value,name:n,price:p,description:$('#ni-da').value.trim(),en:$('#ni-de').value.trim(),variant:''});saveConf();adminMenu();toast(X('تمت الإضافة','Added'))}
+function delItem(id){const x=ITEMS[id];CONF.items=CONF.items.filter(i=>i.name!==x.name);saveConf();adminMenu()}
+const dtl=ms=>{const d=new Date(ms-new Date().getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
+function adminOffers(){
+  const S={live:[X('جاري','Live'),'s-delivered'],soon:[X('مجدول','Scheduled'),'s-received'],ended:[X('منتهي','Ended'),'s-cancelled']};
+  const t0=Date.now(),t1=t0+7*864e5;
+  $('#app').innerHTML=admHead()+`<main class="wrap">${admTabs()}${publishBar()}
+  <div class="panel"><b>${X('عرض جديد','New offer')}</b>
+   <div class="two" style="margin-top:10px">${fld('of-ta',X('العنوان بالعربي','Title (Arabic)'),'')}${fld('of-te',X('العنوان بالإنجليزي','Title (English)'),'')}</div>
+   <div class="two">${fld('of-da',X('الوصف بالعربي','Text (Arabic)'),'')}${fld('of-de',X('الوصف بالإنجليزي','Text (English)'),'')}</div>
+   <div class="two"><div class="f"><label for="of-f">${X('يبدأ','Starts')}</label><input id="of-f" type="datetime-local" value="${dtl(t0)}"></div><div class="f"><label for="of-t">${X('ينتهي','Ends')}</label><input id="of-t" type="datetime-local" value="${dtl(t1)}"></div></div>
+   <div class="two">${fld('of-p',X('خصم % على الأصناف المختارة','Discount % on selected items'),'','type="number" min="0" max="90" inputmode="numeric"')}<div class="f"><label for="of-c">${X('لون البانر','Banner colour')}</label><select id="of-c"><option value="red">${X('أحمر','Red')}</option><option value="yellow">${X('أصفر','Yellow')}</option><option value="dark">${X('أسود','Black')}</option><option value="green">${X('أخضر','Green')}</option></select></div></div>
+   <div class="f"><label for="of-i">${X('الأصناف المشمولة بالخصم (اختيار متعدد)','Items included in the discount (multi-select)')}</label><select id="of-i" multiple size="6">${BASE.concat(CONF.items).filter(x=>!x.offer).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select></div>
+   <div class="two">${fld('of-bp',X('أو سعر باقة عرض جديدة (د.إ)','Or a new bundle price (AED)'),'','type="number" min="0" step="0.5" inputmode="decimal"')}${fld('of-bn',X('اسم الباقة','Bundle name'),'')}</div>
+   <p class="note">${X('الباقة تظهر كزر "أضف للسلة" داخل البانر وتختفي مع انتهاء العرض. اترك الخصم والباقة فارغين لبانر إعلاني فقط.','A bundle appears as an "Add to cart" button inside the banner and disappears when the offer ends. Leave discount and bundle empty for an announcement-only banner.')}</p>
+   <button class="btn sm" onclick="addOffer()">${X('نشر العرض','Create offer')}</button></div>
+  ${(CONF.offers||[]).map(o=>`<div class="ocard"><div class="hd"><b>${esc(X(o.tAr||o.tEn,o.tEn||o.tAr))}</b><span class="pill ${S[offerState(o)][1]}">${S[offerState(o)][0]}</span></div>
+   <div class="note">${fdate(o.from)} → ${fdate(o.to)}${o.pct?' · -'+o.pct+'%':''}${(o.names||[]).length?' · '+o.names.length+' '+X('صنف','items'):''}</div>
+   <div class="acts"><button class="btn sm alt" onclick="delOffer('${o.id}')">${X('حذف','Delete')}</button><button class="btn sm alt" onclick="endOffer('${o.id}')">${X('إنهاء الآن','End now')}</button></div></div>`).join('')||`<div class="panel">${X('لا توجد عروض.','No offers yet.')}</div>`}</main>`}
+function addOffer(){
+  const ta=$('#of-ta').value.trim(),te=$('#of-te').value.trim(),from=new Date($('#of-f').value).getTime(),to=new Date($('#of-t').value).getTime();
+  const pct=parseInt($('#of-p').value)||0,names=[...$('#of-i').selectedOptions].map(o=>o.value),bp=parseFloat($('#of-bp').value),bn=$('#of-bn').value.trim();
+  if(!ta&&!te){toast(X('أدخل عنوان العرض','Enter an offer title'));return}
+  if(!(from<to)){toast(X('تاريخ النهاية يجب أن يكون بعد البداية','End must be after start'));return}
+  if(pct>0&&!names.length){toast(X('اختر الأصناف المشمولة بالخصم','Select the items for the discount'));return}
+  if(!isNaN(bp)&&!bn&&!te&&!ta){toast(X('أدخل اسم الباقة','Enter a bundle name'));return}
+  const id='o'+Date.now().toString(36);
+  const o={id,tAr:ta,tEn:te,dAr:$('#of-da').value.trim(),dEn:$('#of-de').value.trim(),from,to,pct,names:pct>0?names:[],col:$('#of-c').value};
+  CONF.offers.push(o);
+  if(!isNaN(bp)&&bp>=0){CONF.items.push({category:'Combo Meals',name:bn||te||ta,price:bp,description:o.dAr,en:o.dEn,variant:'',offer:id})}
+  saveConf();adminOffers();toast(X('تم إنشاء العرض','Offer created'))}
+function delOffer(id){CONF.offers=CONF.offers.filter(o=>o.id!==id);CONF.items=CONF.items.filter(i=>i.offer!==id);saveConf();adminOffers()}
+function endOffer(id){const o=CONF.offers.find(z=>z.id===id);if(o){o.to=Date.now();saveConf();adminOffers()}}
+/* ---- meal photos: upload to Supabase Storage (admin only) or paste an https link ---- */
+const photoUrl=x=>imgOf(x);
+function photoBtn(x){const u=photoUrl(x);return `<button class="pth" onclick="openPhoto(${x.id})" title="${X('صورة الوجبة','Meal photo')}">${u?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:'📷'}</button>`}
+function openPhoto(id){
+  const x=ITEMS[id],u=photoUrl(x),multi=ITEMS.filter(y=>gkey(y)===gkey(x)).length>1;
+  shell(`<h2>${X('صورة وخيارات الوجبة','Meal photo & options')}${xb('closeAdminSheet()')}</h2>
+  <div class="phv"><div class="ph"><span>${EMO[x.category]||'🍗'}</span>${u?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:''}</div></div>
+  <p class="note"><b dir="auto">${esc(groupTitle(x))}</b>${multi?' · '+X('الصورة نفسها لكل النكهات','same photo for all flavors'):''}</p>
+  <button class="btn" onclick="chooseFile(${id})">📷 ${X('رفع صورة من الجهاز','Upload a photo')}</button>
+  <div style="height:10px"></div>
+  ${fld('pu',X('أو الصق رابط صورة (https)','Or paste an image link (https)'),'','dir="ltr" placeholder="https://..."')}
+  <button class="btn alt" onclick="saveImgUrl(${id})">${X('حفظ الرابط','Save link')}</button>
+  ${u?`<div style="height:8px"></div><button class="btn alt" onclick="setImage(${id},'')">${X('حذف الصورة','Remove photo')}</button>`:''}
+  <label class="adl" style="margin-top:12px"><input type="checkbox" ${customOn(gkey(x))?'checked':''} onchange="setCustom(${id},this.checked)"><span>${X('تفعيل نافذة التخصيص (النكهة والإضافات) لهذه الوجبة','Use the customize window (flavor + extras) for this meal')}</span></label>
+  <p class="note">${X('بعد التعديل اضغط "نشر للعملاء" في صفحة الأسعار لتظهر الصورة عند العملاء.','After editing, press "Publish to customers" on the prices page so customers see the photo.')}</p>`);
+}
+function setImage(id,url){
+  const k=gkey(ITEMS[id]);CONF.images=CONF.images||{};
+  if(url)CONF.images[k]=url;else delete CONF.images[k];
+  saveConf();closeAdminSheet();adminMenu();toast(url?X('تم حفظ الصورة. انشر التغييرات للعملاء.','Photo saved. Publish to show customers.'):X('تم حذف الصورة','Photo removed'));
+}
+function saveImgUrl(id){
+  const v=($('#pu').value||'').trim();
+  if(!/^https:\/\/\S+$/i.test(v)||v.length>580){bad('pu',X('أدخل رابطا صحيحا يبدأ بـ https','Enter a valid link starting with https'));return}
+  setImage(id,v);
+}
+function resizeImg(file,max){return new Promise((ok,no)=>{
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(url);let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return no(new Error('bad image'));
+    const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+    c.toBlob(b=>b?ok(b):no(new Error('encode failed')),'image/webp',.82)};
+  im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('not an image'))};im.src=url})}
+function chooseFile(id){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{
+    const f=inp.files&&inp.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)||f.size>15e6){toast(X('اختر صورة أصغر من 15MB','Choose an image under 15MB'));return}
+    toast(X('جاري رفع الصورة...','Uploading photo...'));
+    try{
+      const blob=await resizeImg(f,900),ext=blob.type==='image/png'?'png':blob.type==='image/jpeg'?'jpg':'webp';
+      const slug=(gkey(ITEMS[id]).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50))||'item';
+      const path=`items/${slug}-${Date.now().toString(36)}.${ext}`;
+      const {error}=await sb.storage.from('menu-images').upload(path,blob,{contentType:blob.type,cacheControl:'31536000',upsert:false});
+      if(error)throw error;
+      setImage(id,sb.storage.from('menu-images').getPublicUrl(path).data.publicUrl);
+    }catch(e){toast(X('تعذر رفع الصورة: ','Upload failed: ')+(e.message||e)+' · '+X('يمكنك لصق رابط صورة بدلا من ذلك','you can paste an image link instead'))}
+  };
+  inp.click();
+}
+
+function setCustom(id,on){const k=gkey(ITEMS[id]),l=(CONF.custom||DEFAULT_CUSTOM).filter(v=>v!==k);if(on)l.push(k);CONF.custom=l;saveConf()}
+function toggleAddon(id,on){const n=ITEMS[id].name,l=(CONF.addons||DEFAULT_ADDONS).filter(v=>v!==n);if(on)l.push(n);CONF.addons=l;saveConf();adminMenu()}
+function addonsPanel(){
+  const on=CONF.addons||DEFAULT_ADDONS,c=ITEMS.filter(x=>x.category==='Side Orders'&&!x.draft&&!isHidden(x));
+  return `<div class="panel" style="margin:12px 0"><b>${X('إضافات نافذة التخصيص','Extras in the customize window')}</b><p class="note">${X('تظهر للعميل فقط الإضافات المعلّمة هنا بأسعارها الحالية.','Customers only see the extras ticked here, at their current prices.')}</p>${c.map(x=>`<label class="adl"><input type="checkbox" ${on.includes(x.name)?'checked':''} onchange="toggleAddon(${x.id},this.checked)"><span dir="auto">${esc(x.name)}</span><b>${money(x.base)} ${AED()}</b></label>`).join('')}</div>`;
+}
+applyLang();rebuild();Promise.race([loadConf(true),new Promise(r=>setTimeout(r,1500))]).then(boot);
+</script>
+</body>
+</html>
