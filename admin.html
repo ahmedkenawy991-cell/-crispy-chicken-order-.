@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crispy Chicken Admin</title>
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://fqekkciiqjjqleaymqer.supabase.co wss://fqekkciiqjjqleaymqer.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
 <style>
 
@@ -144,12 +147,14 @@ footer a{color:var(--red)}
 .pth{flex:none;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);overflow:hidden;padding:0;font-size:20px;display:grid;place-items:center}
 .pth img{width:100%;height:100%;object-fit:cover}
 .phv{margin:0 0 10px;border-radius:12px;overflow:hidden}
+
+@media(max-width:480px){header.top .wrap{gap:8px}header.top h1{font-size:14px}header.top h1 small{font-size:11px}header.top img{width:38px;height:38px}.hbtn,.lang{padding:6px 10px;font-size:12px}.lang{min-height:34px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" class="toast" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 /* ===== EDIT HERE: public settings (safe to publish) =====
    Never put a service_role / secret key here. Only the anon (publishable) key. */
@@ -329,7 +334,7 @@ function normOrder(r){
   const S=(v,n)=>String(v==null?'':v).slice(0,n),N=v=>Number.isFinite(+v)?+v:0;
   const t=Date.parse(r.created_at)||Date.now(),mp=S(r.map_link,500);
   const h=(Array.isArray(r.status_history)?r.status_history:[]).filter(x=>Array.isArray(x)&&hasST(x[0])).map(x=>[x[0],N(x[1])]);
-  return {dbid:r.id,i:S(r.order_number,40),t,ty:r.order_type==='pickup'?'pickup':'delivery',
+  return {dbid:r.id,i:/^[A-Za-z0-9-]{3,40}$/.test(String(r.order_number))?String(r.order_number):'',t,ty:r.order_type==='pickup'?'pickup':'delivery',
     nm:S(r.customer_name,80),ph:S(r.customer_phone,20).replace(/\D/g,''),em:S(r.emirate,40),ar:S(r.area,120),
     ad:S(r.address,250),mp:/^https?:\/\//i.test(mp)?mp:'',nt:S(r.notes,500),py:r.payment_method==='card'?'card':'cash',
     it:(Array.isArray(r.items)?r.items:[]).slice(0,60).map(x=>Array.isArray(x)?[S(x[0],120),Math.max(0,Math.min(99,parseInt(x[1])||0)),N(x[2])]:['',0,0]),
@@ -339,12 +344,42 @@ async function loadOrders(){
   const {data,error}=await sb.from('orders').select('id,order_number,created_at,status,order_type,customer_name,customer_phone,emirate,area,address,map_link,notes,payment_method,items,total,language,status_history,eta,reason').order('created_at',{ascending:false}).limit(500);
   if(error){toast(X('تعذر تحميل الطلبات: ','Could not load orders: ')+error.message);return false}
   const fresh=(data||[]).map(normOrder).filter(o=>o.i);
+  const skipped=(data||[]).length-fresh.length;if(skipped>0)console.warn('Skipped '+skipped+' order(s) with an invalid order number');
   if(ORDLOADED){const known=new Set(ORD.map(o=>o.i)),added=fresh.filter(o=>!known.has(o.i));if(added.length){toast(X('طلب جديد ','New order ')+added[0].i);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}
   ORD=fresh;ORDLOADED=true;return true;
 }
 const sig=()=>ORD.map(o=>o.i+o.s+(o.h||[]).length).join('|');
-function startPoll(){stopPoll();pollT=setInterval(poll,15000)}
-function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
+
+/* ===== new-order sound alert + idle sign-out ===== */
+let SOUND=LS.get('cc_sound',false),actx=null,alertT=null,idleT=null;
+function beep(){
+  if(!SOUND)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    [0,.28].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=880;
+      g.gain.setValueAtTime(0,actx.currentTime+d);g.gain.linearRampToValueAtTime(.25,actx.currentTime+d+.02);g.gain.linearRampToValueAtTime(0,actx.currentTime+d+.22);
+      o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.24)});
+  }catch(e){}
+}
+function toggleSound(){
+  SOUND=!SOUND;LS.set('cc_sound',SOUND);
+  if(SOUND){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}beep()}
+  viewAdmin();
+}
+function alertTick(){
+  const n=IS_ADMIN?ORD.filter(o=>o.s==='new').length:0;
+  document.title=(n?'('+n+') ':'')+'Crispy Chicken Admin';
+  if(n&&SOUND)beep();
+}
+function startAlert(){stopAlert();alertT=setInterval(alertTick,7000);alertTick()}
+function stopAlert(){if(alertT){clearInterval(alertT);alertT=null}document.title='Crispy Chicken Admin'}
+const IDLE_MS=30*60*1000;
+function resetIdle(){if(!IS_ADMIN)return;clearTimeout(idleT);idleT=setTimeout(()=>{if(IS_ADMIN){logout();toast(X('تم تسجيل الخروج لعدم النشاط','Signed out due to inactivity'))}},IDLE_MS)}
+['click','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{if(IS_ADMIN)resetIdle()},{passive:true}));
+
+function startPoll(){stopPoll();startAlert();resetIdle();pollT=setInterval(poll,10000)}
+function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}stopAlert();clearTimeout(idleT)}
 async function poll(){
   if(!IS_ADMIN||document.hidden||sheet||atab!=='orders')return;
   const a=document.activeElement,tag=a&&a.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
@@ -362,7 +397,7 @@ async function boot(){
 
 const orders=()=>ORD;
 let filter='active',atab='orders',itemQ='';
-const admHead=()=>`<header class="top"><div class="wrap"><img src="${LOGO}" alt=""><h1>${CFG.BRAND}<small>${X('لوحة الإدارة','Admin')}</small></h1>${langBtn()}<button class="hbtn" onclick="logout()">${X('خروج','Sign out')}</button></div></header>`;
+const admHead=()=>`<header class="top"><div class="wrap"><img src="${LOGO}" alt=""><h1>${CFG.BRAND}<small>${X('لوحة الإدارة','Admin')}</small></h1>${langBtn()}<button class="lang" onclick="toggleSound()" title="${X('تنبيه صوتي للطلبات الجديدة','Sound alert for new orders')}">${SOUND?'🔔':'🔕'}</button><button class="hbtn" onclick="logout()">${X('خروج','Sign out')}</button></div></header>`;
 const admTabs=()=>`<div style="display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px">${[['orders',X('الطلبات','Orders')],['menu',X('الأسعار والأصناف','Prices & items')],['offers',X('العروض','Offers')]].map(([k,a])=>`<button class="tab ${atab===k?'on':''}" onclick="atab='${k}';viewAdmin()">${a}</button>`).join('')}</div>`;
 function viewAdmin(){
   if(!IS_ADMIN)return viewLogin();
@@ -458,7 +493,7 @@ function addItem(){const n=$('#ni-n').value.trim(),p=parseFloat($('#ni-p').value
   if(!n||isNaN(p)||p<0){toast(X('أدخل الاسم والسعر','Enter name and price'));return}
   if(ITEMS.some(x=>x.name.toLowerCase()===n.toLowerCase())){toast(X('الاسم موجود مسبقا','Name already exists'));return}
   CONF.items.push({category:$('#ni-c').value,name:n,price:p,description:$('#ni-da').value.trim(),en:$('#ni-de').value.trim(),variant:''});saveConf();adminMenu();toast(X('تمت الإضافة','Added'))}
-function delItem(id){const x=ITEMS[id];CONF.items=CONF.items.filter(i=>i.name!==x.name);saveConf();adminMenu()}
+function delItem(id){const x=ITEMS[id];if(!confirm(X('حذف هذا الصنف نهائياً؟','Delete this item permanently?')))return;CONF.items=CONF.items.filter(i=>i.name!==x.name);saveConf();adminMenu()}
 const dtl=ms=>{const d=new Date(ms-new Date().getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
 function adminOffers(){
   const S={live:[X('جاري','Live'),'s-delivered'],soon:[X('مجدول','Scheduled'),'s-received'],ended:[X('منتهي','Ended'),'s-cancelled']};
